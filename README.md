@@ -1,15 +1,18 @@
 # Exception-Free First Coefficient Crossings in Bounded Collatz Corridors
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25736489.svg)](https://doi.org/10.5281/zenodo.25736489)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.11623v1-1f6feb)](https://hexagonmath.org/2612.11623v1)
 
 **Elias De Jesús** · Independent Researcher · [ORCID 0009-0007-0190-9143](https://orcid.org/0009-0007-0190-9143)
 
-Companion repository for the preprint published at
-**<https://doi.org/10.5281/zenodo.25736489>** (29 December 2026).
-It holds the manuscript source, the verification programs and their expected
-transcripts.
+Companion repository for the preprint, published on 29 December 2026 at
+**<https://doi.org/10.5281/zenodo.25736489>** (Zenodo, the persistent record) and as
+**[hexagon:2612.11623v1](https://hexagonmath.org/2612.11623v1)** (Hexagon Mathematics).
+Both carry the same manuscript under CC BY 4.0; Hexagon's copy adds its identifier to the
+title page. Neither is peer reviewed. This repository holds the manuscript source, the
+verification programs and their expected transcripts.
 
-> The Zenodo record carries the manuscript PDF. The verification programs and expected
+> Both published records carry the manuscript PDF. The verification programs and expected
 > transcripts live here, in [`verification/`](verification/), and reproduce every finite
 > claim of the paper without network access.
 
@@ -115,7 +118,7 @@ verification/   the checkers, expected transcripts, README and MIT licence
 docs/           mathematical dependencies, the K = 63/20 supplement,
                 and the record of a withdrawn assumption
 Makefile        check-all, paper, archives
-CITATION.cff    citation metadata for the published record
+CITATION.cff    citation metadata for both published records
 LICENSE         CC BY 4.0, covering the manuscript and documentation
 NOTICE.md       which licence covers which part, and third-party attribution
 ```
@@ -142,10 +145,32 @@ conclusions were unaffected; a permanent regression test guards against its retu
 
 ## Citing
 
-Please cite the published record:
+Cite the Zenodo record, which carries the persistent identifier:
 
 > Elias De Jesús. *Exception-Free First Coefficient Crossings in Bounded Collatz
-> Corridors.* Zenodo, 29 December 2026. doi:10.5281/zenodo.25736489
+> Corridors.* Zenodo, 29 December 2026. doi:10.5281/zenodo.25736489.
+> Also available as Hexagon preprint hexagon:2612.11623v1.
+
+BibTeX:
+
+```bibtex
+@misc{dejesus2026corridors,
+  author       = {Elias De Jes\'us},
+  title        = {Exception-Free First Coefficient Crossings in Bounded
+                  {C}ollatz Corridors},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  howpublished = {Zenodo, \url{https://doi.org/10.5281/zenodo.25736489}},
+  doi          = {10.5281/zenodo.25736489},
+  url          = {https://doi.org/10.5281/zenodo.25736489},
+  note         = {Also available as Hexagon preprint hexagon:2612.11623v1,
+                  \url{https://hexagonmath.org/2612.11623v1}.
+                  Preprint; not peer reviewed.}
+}
+```
+
+Hexagon supplies its own entry, keyed `hexagon:2612.11623v1`, on the record page.
 
 Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 

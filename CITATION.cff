@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "If you refer to this work, please cite the published Zenodo record."
+message: >-
+  If you refer to this work, please cite the published Zenodo record, which carries the
+  persistent identifier. The same manuscript is also available as Hexagon preprint
+  hexagon:2612.11623v1.
 title: "Exception-Free First Coefficient Crossings in Bounded Collatz Corridors"
 abstract: >-
   For the shortcut Collatz map T(n) = n/2 at even inputs and T(n) = (3n+1)/2 at odd
@@ -16,7 +19,10 @@ abstract: >-
   throughout, the exception-free cap rises to 3.70. Assuming instead an explicit lower
   bound for |L log 2 - u log 3| taken from the literature, stated as (P), the cap is
   10/3; that estimate is from an unrefereed preprint and is assumed, not proved here.
-type: article
+# CFF 1.2.0 allows only "dataset" or "software" at the top level. This repository is the
+# verification software and manuscript source; the work to cite is the article, which is
+# given in full under preferred-citation below.
+type: software
 authors:
   - family-names: "De Jesús"
     given-names: "Elias"
@@ -26,7 +32,14 @@ doi: "10.5281/zenodo.25736489"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25736489"
-    description: "DOI of the published Zenodo record"
+    description: "DOI of the published Zenodo record (preferred persistent citation)"
+  - type: url
+    value: "https://doi.org/10.5281/zenodo.25736489"
+    description: "landing page of the Zenodo record; listed first so tools that read a single
+      URL resolve to the persistent record"
+  - type: url
+    value: "https://hexagonmath.org/2612.11623v1"
+    description: "Hexagon preprint hexagon:2612.11623v1 (same manuscript; no DOI assigned)"
 url: "https://doi.org/10.5281/zenodo.25736489"
 repository-code: "https://github.com/innerlightr-wq/terras-corridors-release"
 license: CC-BY-4.0
@@ -52,3 +65,14 @@ preferred-citation:
   year: 2026
   doi: "10.5281/zenodo.25736489"
   url: "https://doi.org/10.5281/zenodo.25736489"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25736489"
+      description: "DOI of the published Zenodo record (preferred persistent citation)"
+    - type: url
+      value: "https://doi.org/10.5281/zenodo.25736489"
+      description: "landing page of the Zenodo record; listed first so tools that read a
+        single URL resolve to the persistent record"
+    - type: url
+      value: "https://hexagonmath.org/2612.11623v1"
+      description: "Hexagon preprint hexagon:2612.11623v1 (same manuscript; no DOI assigned)"
