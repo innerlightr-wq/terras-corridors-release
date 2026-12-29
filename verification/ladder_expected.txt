@@ -1,0 +1,6 @@
+M=14.3   0 < K_M - 3.2395626069643694 < 10^-16  example K=63/20
+M=8.616  0 < K_M - 3.4079831977519011 < 10^-16  example K=17/5
+M=5.117  0 < K_M - 3.7184644514849643 < 10^-16  example K=37/10
+M=3      0 < K_M - 4.3267487109222251 < 10^-16  example K=43/10
+M=2      0 < K_M - 5.7544603800454956 < 10^-16  example K=23/4
+Word counts agree for b=1..60 at 51 caps (24 boundary values, 23 midpoints, 4 examples).

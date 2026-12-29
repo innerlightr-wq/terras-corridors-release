@@ -1,0 +1,30 @@
+Regression at T = 380994, K = 37/10: certified ceiling 1170383238475 exceeds T^2 = 145156428036 by a factor 8; the withdrawn shortcut gives b = 39 where b = 42 is required.
+Exact block count checked against direct enumeration:
+  K = 16/5: lengths 1..12 agree, |U_12| = 18
+  K = 63/20: lengths 1..12 agree, |U_12| = 13
+  K = 6479/2000: lengths 1..12 agree, |U_12| = 20
+  K = 10/3: lengths 1..12 agree, |U_12| = 20
+  K = 37/10: lengths 1..12 agree, |U_12| = 54
+Certified cutoff exponents:
+  K = 37/10: t < 2^40960 certified from (E) (R = 1047/200, A = 2, J = 4, D = 22, H = 19091/100000)
+K = 37/10 (assumes (E)): descent from t < 2^40960
+                 T          ceiling        b            |U_b|           next T   bracket d+e
+          <2^40961         <2^81918    81920         <2^15656         <2^15656   <2^40961
+          <2^15656         <2^31309    31311          <2^5994          <2^5994   <2^15656
+           <2^5994         <2^11983    11985          <2^2304          <2^2304   <2^5994
+           <2^2304          <2^4605     4607           <2^894           <2^894   <2^2304
+            <2^894          <2^1786     1788           <2^353           <2^353   <2^894
+            <2^353           <2^704      706           <2^145           <2^145   <2^354
+            <2^145           <2^285      287            <2^63            <2^63   <2^145
+             <2^63           <2^126      128       2634022912       2634023040   <2^64
+        2634023040            <2^61       63           237568           237631   2878193827
+            237631       8577938889       35             3008             3043   301994
+              3043           693366       22              336              358   3647
+               358            15244       16              112              128   401
+               128             1417       13               64               77   149
+                77             1417       13               64               77   84
+    step at T = 77 returns 77: no further decrease
+K = 37/10 (assumes (E)): block lengths [81920, 31311, 11985, 4607, 1788, 706, 287, 128, 63, 35, 22, 16, 13]
+K = 37/10 (assumes (E)): final t bound 77, certified seed bound 1417
+K = 37/10 (assumes (E)): seeds 2..1417: 1277 descents, 139 prior exits, 0 failures, at most 15 steps.
+All corridor certificates passed.

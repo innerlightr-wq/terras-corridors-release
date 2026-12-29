@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite the published Zenodo record."
+title: "Exception-Free First Coefficient Crossings in Bounded Collatz Corridors"
+abstract: >-
+  For the shortcut Collatz map T(n) = n/2 at even inputs and T(n) = (3n+1)/2 at odd
+  inputs, let rho_i = 3^{d_i}/2^i be the coefficient after i steps, d_i counting odd
+  inputs. A failure occurs when the coefficient first falls below one while the state
+  remains at least the starting integer. We prove unconditionally that no starting
+  integer m >= 2 fails when every preceding coefficient lies in [1, 3.2395], with no
+  bound on the number of odd runs or on the size of m; the corresponding exceptional set
+  is empty, not merely finite. Consequently every nontrivial positive cycle C of the
+  shortcut map satisfies max(C)/min(C) > 6479/2000 = 3.2395; the larger constant 10/3
+  is already known for these cycles under a computational verification of convergence
+  below 2^71, which this bound does not use. Assuming one further
+  explicit effective inequality from the literature, stated as (E) and kept separate
+  throughout, the exception-free cap rises to 3.70. Assuming instead an explicit lower
+  bound for |L log 2 - u log 3| taken from the literature, stated as (P), the cap is
+  10/3; that estimate is from an unrefereed preprint and is assumed, not proved here.
+type: article
+authors:
+  - family-names: "De Jesús"
+    given-names: "Elias"
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.25736489"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25736489"
+    description: "DOI of the published Zenodo record"
+url: "https://doi.org/10.5281/zenodo.25736489"
+repository-code: "https://github.com/innerlightr-wq/terras-corridors-release"
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+version: "1.0.0"
+# The Zenodo record was published on 2026-12-29. The manuscript's own title-page
+# date, 28 December 2026, is its preparation date.
+date-released: 2026-12-29
+keywords:
+  - Collatz conjecture
+  - Terras coefficient stopping time
+  - linear forms in logarithms
+  - Farey sequence
+  - combinatorics on words
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "Exception-Free First Coefficient Crossings in Bounded Collatz Corridors"
+  authors:
+    - family-names: "De Jesús"
+      given-names: "Elias"
+      orcid: "https://orcid.org/0009-0007-0190-9143"
+  year: 2026
+  doi: "10.5281/zenodo.25736489"
+  url: "https://doi.org/10.5281/zenodo.25736489"

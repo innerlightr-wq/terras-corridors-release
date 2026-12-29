@@ -1,0 +1,25 @@
+log_3(2) in [0.630929753571, 0.630929753572]
+v^2 * (alpha-u/v) in [-0.334000704855, -0.334000704854]
+3/v + v/2^40 in [0.000059442468, 0.000059442469]
+Cap 11/2, beta = 21/10
+  w in [0.551728585072, 0.551728585073]
+  adjusted coefficient in [0.476003427229, 0.476003427230]
+  beta H in [0.999810000000, 0.999810000000]
+Cap 23/4, beta = 2001/1000
+  w in [0.592190323057, 0.592190323058]
+  adjusted coefficient in [0.499672026664, 0.499672026665]
+  beta H in [0.999859680000, 0.999859680000]
+margin at s = 262144 in [9.700160000000, 9.700160000000]
+YAH theta in [0.709511291351, 0.709511291352]
+H2(0.7095)/(2+0.7095) in [0.320858554660, 0.320858554661]
+log2(9/8)/(2+theta) in [0.062714262156, 0.062714262157]
+YAH seed power in [1.474226804123, 1.474226804124]
+YAH occupancy power in [0.999915000000, 0.999915000000]
+0.6 log2(3) in [0.950977500432, 0.950977500433]
+H2(0.6) in [0.970950594454, 0.970950594455]
+PASS  Numerical inequalities certified by rational arithmetic.
+Shortcut  4096 residue classes at length 12
+Cap 11/2  360 boundary and interior cases at lengths 1..12
+Cap 23/4  360 boundary and interior cases at lengths 1..12
+YAH  1024 legal words at length 10, two starts per word
+PASS  Finite examples only.

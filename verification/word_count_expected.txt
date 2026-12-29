@@ -1,0 +1,13 @@
+K=9/2: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+K=5: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+K=11/2: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+K=23/4: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+K=287723019/50000000: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+K=59999/10000: all binary words at each depth 1..16 and coefficient recursion at 1..4096 passed
+Cap partition through depth 64: 18 half-open intervals, 36 left endpoints and midpoints tested in total
+PASS. These are finite consistency checks. The general proof is in manuscript/note.tex.
+0.5928961385 < w_star < 0.5928961386
+5.7544603800 < K_star < 5.7544603801
+0.4995871244 < h(23/4) < 0.4995871245
+2.0016528671 < 1/h(23/4) < 2.0016528672
+PASS. Comparisons use rational enclosures.

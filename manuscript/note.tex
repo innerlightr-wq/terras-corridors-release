@@ -1,0 +1,1059 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks,breaklinks,hypertexnames=false]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={Exception-Free First Coefficient Crossings in Bounded Collatz Corridors},
+  pdfauthor={Elias De Jes\'us},pdfsubject={Terras's coefficient stopping time problem},
+  pdfkeywords={Collatz, Terras, first coefficient crossing, Farey fractions}}
+\righthyphenmin=3
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\HH}{H_2}
+\title{Exception-Free First Coefficient Crossings\\ in Bounded Collatz Corridors}
+\author{Elias De Jes\'us\\ \textit{Independent Researcher}\\
+ORCID \href{https://orcid.org/0009-0007-0190-9143}{0009-0007-0190-9143}}
+\date{28 December 2026\\[4pt]
+  \href{https://doi.org/10.5281/zenodo.25736489}%
+       {\texttt{doi:10.5281/zenodo.25736489}}}
+\begin{document}\maketitle
+
+\begin{abstract}
+For the shortcut Collatz map $T(n)=n/2$ at even inputs and $T(n)=(3n+1)/2$ at
+odd inputs, write $\rho_i=3^{d_i}/2^i$, where $d_i$ counts the odd inputs among
+the first $i$ steps. We prove unconditionally that for every starting integer $m\ge2$, if
+$\rho_i$ first falls below one at a finite time $\tau$ and all preceding
+coefficients are at most $3.2395$, then $T^\tau(m)<m$. There is no restriction
+on the size of $m$ or the number of odd runs.
+
+The proof combines Rhin's explicit lower bound for $|q\log 2-p\log 3|$ with
+an exact count of parity blocks normalised at their minimum coefficient.
+Iterating the count with certified Farey bounds leaves just the $37$ integers
+$2\le m\le38$ to check directly. In particular, every nontrivial positive
+shortcut cycle has maximum-to-minimum ratio greater than $3.2395$.
+
+Two separate estimates for linear forms in logarithms extend the conclusion.
+Under \eqref{P} the cap is $10/3$, recovering the cycle ratio bound of
+rStation paper~181 without assuming convergence over a previously verified
+range of starting values. Under \eqref{E} the cap is $3.70$. All three
+exception-free results use computer-assisted proofs with exact arithmetic.
+
+More generally, if $\mu(\log_3 2)\le M$ and $Mh(K)<1$, where $h(K)$ is the
+growth rate defined in Section~1, only finitely many starting integers can
+fail to descend at a finite first crossing with preceding coefficients at most
+$K$. The same finiteness conclusion holds for positive cycles with
+maximum-to-minimum ratio at most $K$. For $M=3$ and $M=2$ the respective
+strict thresholds are $3^{4/3}$ and $5.7544603800\ldots$. For the partial
+map of Yolcu, Aaronson and Heule, the exponent-two hypothesis also bounds
+the number of preceding multipliers below a growing threshold.
+\end{abstract}
+
+\section{What is being asked}
+Write $T(n)=n/2$ at even inputs and $T(n)=(3n+1)/2$ at odd inputs, and fix an integer
+$n_0=m\ge2$ with $n_{i+1}=T(n_i)$. For the parity word of the first $i$ input states let
+\[
+ d_i=\#\{0\le u<i:n_u\text{ odd}\},\qquad
+ \rho_i=3^{d_i}2^{-i},\qquad
+ \tau=\inf\{i\ge1:\rho_i<1\},
+\]
+the infimum of the empty set being infinity. Induction gives the affine identity
+\begin{equation}\label{eq:affine}
+ 2^iT^i(m)=3^{d_i}m+C_i,
+\end{equation}
+with $C_i$ a nonnegative integer depending only on the word, so $n_i\ge m\rho_i$ and the orbit
+cannot drop below $m$ before $\tau$. Terras's conjecture on coefficient stopping time asks
+whether $n_\tau<m$ whenever $\tau$ is finite \cite{terras1976,rozier2026}. We study the
+exceptional set
+\[
+ \mathcal F_K=\{m\ge2:\tau<\infty,\ n_\tau\ge m,\ \rho_i\le K\ \text{for}\ 0\le i<\tau\}.
+\]
+The interval $[1,K]$ is a corridor for the \emph{coefficients}. A state may still exceed $Km$,
+because the odd branch carries an additive term. The restriction $m\ge2$ is needed and not
+merely conventional: the seed $1$ runs $1\to2\to1$ with $\tau=2$ and $n_\tau=1\ge m$, so it
+fails in the sense above. It is the minimum of the trivial cycle and is excluded throughout,
+here and in every statement below.
+
+Our main result removes the exceptions outright for narrow corridors.
+
+\begin{theorem}[main result, unconditional]\label{headline}
+$\mathcal F_{6479/2000}=\varnothing$: no starting integer $m\ge2$ fails at a finite
+first coefficient crossing when every preceding coefficient is at most
+$6479/2000=3.2395$. No bound is imposed on the number of odd runs or on the size
+of $m$. The same holds for every cap $K\le6479/2000$, and consequently
+every nontrivial positive cycle $C$ of the shortcut map satisfies
+\[
+ \frac{\max(C)}{\min(C)}>\frac{6479}{2000}=3.2395 .
+\]
+\end{theorem}
+
+The cycle bound follows by starting at the minimum of a cycle.
+The stronger ratio bound $10/3$ in \cite{lyapunov2026} uses a previously
+verified range of Collatz starting values. The proof here uses no such
+range. Section~\ref{sec:open} compares the two arguments.
+
+The results have different hypotheses and conclusions.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item Theorem~\ref{headline}, proved as Theorem~\ref{empty}, uses Rhin's
+published estimate. It reduces the length to $t\le18$ and the seed to $m\le38$.
+\item Theorem~\ref{empty103} gives the cap $10/3$ under \eqref{P} from
+\cite[Appendix~C]{lyapunov2026}. The accompanying code checks the finite
+part of that estimate and numerical ingredients of its analytic proof.
+\item Theorem~\ref{emptyE} gives the cap $3.70$ under the separate
+hypothesis \eqref{E}. Neither \eqref{P} nor \eqref{E} enters the proof of
+Theorem~\ref{headline}.
+\item Theorem~\ref{main} gives finiteness for a range of caps without
+locating the possible exceptions.
+\end{enumerate}
+
+Write $\alpha=\log_3 2$, $\delta=1-\alpha$, $c=2-\log_2 3$ and $w=\log_3(K/3)$.
+For $1\le K<6$ put $x_+=\max(x,0)$ and define
+\[
+ h(K)=w_+-c(w-\delta)_+.
+\]
+For $3\le K<6$ this is the base-two exponential growth rate of the admissible parity
+words. For smaller caps the value zero suffices as an upper bound by inclusion.
+
+\begin{theorem}[finiteness by irrationality exponent]\label{main}
+Let $M\ge2$ satisfy $\mu(\alpha)\le M$, where $\mu$ denotes the irrationality exponent.
+For every fixed $1\le K<6$ with $Mh(K)<1$, the set $\mathcal F_K$ is finite.
+There are also only finitely many positive cycles of $T$, up to cyclic shift,
+whose largest and smallest states have ratio at most $K$.
+\end{theorem}
+
+Table~\ref{tab:thresholds} gives the strict thresholds $K_M$ from
+Proposition~\ref{scope}. Each example lies below its threshold. Only the last two rows
+require the recent results.
+\begin{table}[htbp]\centering
+\caption{Strict caps $K_M$ obtained from an upper bound $M$ for $\mu(\log_3 2)$.}
+\label{tab:thresholds}
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Source of the bound & $M$ & $K_M$ (require $K<K_M$) & Example $K$\\
+\midrule
+Rhin, explicit \cite{rhin,wald} & $14.3$ & $3.2395626069\ldots$ & $63/20$\\
+Rhin, asymptotic \cite{rhin,wald} & $8.616$ & $3.4079831977\ldots$ & $17/5$\\
+Wu and Wang via \cite{fqq,wuwang} & $5.117$ & $3.7184644514\ldots$ & $37/10$\\
+Chudnovsky or Jha \cite{chud,jha} & $3$ & $3^{4/3}=4.3267487109\ldots$ & $43/10$\\
+Huang via OpenAI \cite{huang2026,openai2026} & $2$ & $5.7544603800\ldots$ & $23/4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The theorem allows exceptions. It gives no conclusion for seeds with no crossing or for
+families whose necessary caps grow without bound. The count in Section~3 and the
+approximation extracted from a failure in Lemma~\ref{segment} use no exponent bound.
+
+\begin{remark}[two different restrictions]
+The author's earlier bound \cite{dejesus2026} restricts the number of maximal
+runs of odd inputs. The preprints \cite{rstation143,rstation421} report bounds of
+$86$ and $146$ such runs, respectively. Here we bound the prefix coefficients
+and allow arbitrarily many runs. For the partial map of Section~\ref{sec:yah},
+the sparser set of legal words permits a result for every fixed cap under
+\eqref{input}.
+\end{remark}
+
+\section{A rational approximation from a failure}
+Unmarked logarithms are natural. An upper bound $\mu(\alpha)\le M$ means that for
+every $\beta>M$ only finitely many reduced $p/q$ with $q>0$ satisfy
+$0<|\alpha-p/q|<q^{-\beta}$. Unique factorisation gives $\alpha\notin\mathbb Q$.
+It suffices to consider $0\le p\le q$ for approximations close to $\alpha$.
+
+\paragraph{Classical bounds.}
+Rhin's estimate \cite{rhin}, as quoted verbatim by Waldschmidt \cite[p.~12-4]{wald}
+and attributed there also to numerical computations of E.~Dubois and Ph.~Toffin, reads
+$|b_0+b_1\log2+b_2\log3|\ge B^{-13.3}$ for rational integers $b_i$ with
+$B=\max(|b_1|,|b_2|)\ge2$. Rozier and Terracol state the same estimate in a refereed
+journal \cite[Proposition~6.3 and (22)]{rozier2026}, as $|\Lambda|\ge H^{-13.3}$ for
+$H=\max(|u_1|,|u_2|)\ge2$ with the specialisation $|j\log2-q\log3|\ge j^{-13.3}$; that is
+the form we use. With integer coefficients $(0,q,-p)$ it gives for $q\ge2$
+\[
+ |q\log 2-p\log 3|\ge q^{-13.3},\qquad
+ |\alpha-p/q|\ge q^{-14.3}/\log 3.
+\]
+For sufficiently large $q$ the exponent $13.3$ can be replaced by $7.616$, giving
+$M=8.616$. Fan, Queff\'elec and Queff\'elec \cite[p.~71, Theorem~2.1]{fqq} state that
+our $\alpha$ is $\tau$-diophantine with $\tau=4.117$, that is $\|q\alpha\|\ge Cq^{-4.117}$
+for a constant $C>0$, with $\|\cdot\|$ denoting distance to the nearest integer; division
+by $q$ gives $M=5.117$. They attribute that exponent to Wu and Wang \cite{wuwang}, whose
+subject is the irrationality measure of $\log3$, and the earlier value $7.616$ to Rhin
+\cite[p.~160]{rhin}. We quote their theorem as stated for $\alpha$ and have not verified
+the passage from a measure for $\log3$ to an exponent for $\alpha$; this row is used only
+in the asymptotic ladder, never in an exception-free statement.
+
+\paragraph{The exponent-three input.}
+Take $(a_1,a_2)=(2,3)$ and $(h_1,h_2)=(q,-p)$ in Chudnovsky
+\cite[Corollary~1.2]{chud}. The homogeneous lower bound
+$|q\log 2-p\log 3|\gg_\varepsilon q^{-2-\varepsilon}$ gives $M=3$ after division
+by $q\log 3$. Jha \cite{jha} states the corresponding bound for $1/\alpha$.
+Inversion preserves the exponent since $p\asymp q$ near $\alpha$ and
+$|1/\alpha-q/p|=q|\alpha-p/q|/(\alpha p)$.
+
+\paragraph{The exponent-two input.}
+We reserve the label
+\begin{equation}\tag{A}\label{input}
+ \mu(\log_3 2)=2
+\end{equation}
+for the strongest specialisation. Huang \cite[Section~4, p.~5, proof of Corollary~1.2,
+immediately after (4.1)]{huang2026} deduces $\mu(\log p/\log q)=2$ for primes
+$p<q$ from OpenAI's real curve-period theorem \cite{openai2026}. Take $(p,q)=(2,3)$.
+The corollary itself concerns mean gaps \cite[Question~4.1]{llmt2023}.
+We discuss the provenance of \eqref{input} under Reproducibility.
+
+For a fixed block of $b$ parities, $T^b(x)=(3^dx+B)/2^b$ for integers $d,B$ determined by the
+block. The coefficient $3^d$ is odd, so the block determines one residue class modulo $2^b$
+whenever it occurs. For context on the residue and repetition questions see
+\cite{hikawa2026,winkler2026,dejesus2026}. Here we count overlapping blocks inside one trajectory.
+
+\begin{lemma}\label{segment}
+Let $m\in\mathcal F_K$ and let $t$ be the smaller of $\tau$ and the first time a state repeats,
+that time being infinite if no state repeats. Then $n_0,\ldots,n_{t-1}$ are distinct and
+\begin{equation}\label{states}
+ m\le n_i\le K\bigl(m+(i+1)/4\bigr)\qquad (0\le i<t).
+\end{equation}
+Moreover there is a reduced $p/q$ with $1\le q\le t$ such that
+\begin{equation}\label{approx}
+ 0<\alpha-p/q<\frac{1}{4m\log 3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $y_i=4n_i+1$. Either branch gives $y_{i+1}=(\rho_{i+1}/\rho_i)(y_i+1)$: at an even input
+$\rho_{i+1}=\rho_i/2$ and $y_{i+1}=2n_i+1$, while at an odd input $\rho_{i+1}=3\rho_i/2$ and
+$y_{i+1}=6n_i+3$. Induction then gives
+\begin{equation}\label{shifted}
+ y_i=\rho_i\Bigl(4m+1+\sum_{u<i}\rho_u^{-1}\Bigr),
+\end{equation}
+and since $1\le\rho_u\le K$ for $u<i$ this proves \eqref{states}. Among affine observables
+$y(n)=\beta n+\gamma$ the even update is $(y+\gamma)/2$ and the odd update is
+$3\bigl(y+(\beta-\gamma)/3\bigr)/2$; the branch multipliers are always $1/2$ and $3/2$, and the two
+\emph{additive corrections} agree exactly when $\beta=4\gamma$. That is why $y=4n+1$ appears.
+
+If $t=\tau$ take $a=0$, allowing a tie; otherwise choose $a<t$ with $n_a=n_t$. In each case
+$y_t\ge y_a$ and $\rho_t/\rho_a<1$: at a repeat the latter follows because $y_i/\rho_i$ is
+strictly increasing by \eqref{shifted}. Let $\ell=t-a$ and reduce $(d_t-d_a)/\ell$ to $p/q$.
+Multiplying the one-step identities along the segment gives
+\[
+ 0<\ell(\alpha-p/q)\log 3=\log(\rho_a/\rho_t)
+ =\log(y_a/y_t)+\sum_{u=a}^{t-1}\log(1+1/y_u)<\ell/(4m),
+\]
+using $y_u\ge4m+1$. Division by $\ell\log3$ proves \eqref{approx}. When a repeat comes first the
+approximation is supplied by a single lap. Neither minimality of the failure nor distinctness all
+the way to $\tau$ is needed.
+\end{proof}
+
+\section{Parity blocks in a coefficient corridor}
+For this section take
+\begin{equation}\label{range}
+ 3\le K<6,\qquad\text{equivalently}\qquad 0\le w<\min(\alpha,2\delta).
+\end{equation}
+Set $\theta_i=\ceil{i\alpha}-i\alpha=\{i\delta\}$, where $\{u\}$ is the fractional part.
+For $i<t$,
+\[
+ d_i=\ceil{i\alpha}+e_i,\qquad \rho_i=3^{\theta_i+e_i},\qquad e_i\in\{0,1\},
+\]
+because $1\le\rho_i\le K<9$. The lift $e_i=1$ is available only at an \emph{eligible} index, meaning
+$\theta_i\le w$.
+
+\begin{lemma}\label{block}
+Assume $1\le\rho_i\le K$ for $0\le i<t$. Let $1\le b<t$ and $N=t-b$. Suppose the $N$ parity blocks of length $b$ beginning at
+$0\le i<N$ are distinct. For the $b+1$ indices from $i$ to $i+b$ let $E_i$ count eligible indices
+and $P_i$ count pairs of consecutive eligible indices. Then
+\begin{equation}\label{entropy}
+ \log_2 N\le\log_2\bigl(4(b+1)\bigr)+\frac1N\sum_{i=0}^{N-1}(E_i-cP_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From an eligible phase the next step adds $\delta$ without wrapping, since $w<1-\delta$. A pair
+begins precisely at $\theta\le w-\delta$. For $w<\delta$ there are no pairs, and
+for $w=\delta$ only phase zero can begin one. No three eligible indices are consecutive, since
+$w<2\delta$. On a pair, $\ceil{(u+1)\alpha}-\ceil{u\alpha}=1$, so the lift pattern $01$ would
+increase $d$ by two and is impossible; each disjoint pair therefore permits three choices rather
+than four.
+
+Partition the circle of starting phases at the preimages of $0$ and $w$ under translations by
+$r\delta$ for $0\le r\le b$, keeping every cut point as a singleton. There are at most
+$D=4(b+1)$ cells. Throughout a cell the eligibility pattern and all baseline differences are
+fixed, since $\ceil{(i+r)\alpha}-\ceil{i\alpha}=\ceil{r\alpha-\theta_i}$. Adding the $b+1$ lifts
+therefore determines all $b$ successive increments of $d$, hence the parity word. A cell
+containing start $i$ can describe at most
+\[
+ 2^{E_i-2P_i}3^{P_i}=2^{f_i},\qquad f_i=E_i-cP_i
+\]
+different words. As $f_i$ is constant within a cell, distinctness gives
+$\sum_{i<N}2^{-f_i}\le D$, and convexity of $u\mapsto2^{-u}$ yields \eqref{entropy}.
+\end{proof}
+
+\paragraph{Exact word count.}
+Lemma~\ref{block} is an inequality, adapted to a finite length and to overlapping blocks. On
+\eqref{range} we can also count the words exactly without an approximation hypothesis.
+
+For $b\ge1$ let $W_b(K)$ be the set of binary words of length $b$ with $1\le3^{d_i}/2^i\le K$ at
+every date $0\le i\le b$, where $d_i$ counts the ones among the first $i$ letters. Let $E$ and
+$P$ count the eligible dates and the consecutive eligible pairs among $0,\ldots,b$. Then
+\begin{equation}\label{wordcount}
+ |W_b(K)|=
+ \begin{cases}
+  2^{E-1},&3\le K<9/2,\\
+  2^{E-2P}3^{P-1},&9/2\le K<6,
+ \end{cases}
+ \qquad
+ \lim_{b\to\infty}\frac{\log_2|W_b(K)|}{b}=h(K).
+\end{equation}
+The same limiting rate holds for the union $U_b(K)$ of words satisfying
+$1\le r\,3^{d_i}/2^i\le K$ at all those dates for some $r\in[1,K]$.
+
+To see \eqref{wordcount}, write $B_i=\ceil{(i+1)\alpha}-\ceil{i\alpha}$, so that the next letter is
+$B_i+e_{i+1}-e_i$ and lies in $\{0,1\}$. If $B_i=0$ then $\theta_i\ge\alpha>w$, so $e_i=0$ and the
+only excluded transition $10$ cannot occur; every available next lift is permitted. If $B_i=1$ the
+sole excluded transition is $01$, and then $\theta_{i+1}=\theta_i+\delta$, so an eligible successor
+forces an eligible predecessor. Thus all restrictions lie inside runs of eligible
+dates, whose lengths are at most two. A free singleton admits either lift and a free pair admits
+$00$, $10$ or $11$. The initial lift is always fixed at $e_0=0$.
+
+If $w<\delta$ every eligible date is isolated, giving $2^{E-1}$ choices. If $w\ge\delta$,
+dates $0,1$ form the initial pair, forced to $00$. This leaves $E-2P$ free singletons and
+$P-1$ free pairs. In particular, at $K=9/2$ the only pair begins at zero, so $P=1$ and
+$|W_b|=2^{E-2}$. Different lift sequences give different words because prefix counts
+recover each $e_i$. Equidistribution gives $E/b\to w$ and $P/b\to(w-\delta)_+$,
+which proves \eqref{wordcount}.
+
+For the union, take $\gamma=\log_3 r$ and use $\ceil{i\alpha-\gamma}$ as baseline, with phase
+$\{\gamma+i\delta\}$. The cell bound of Lemma~\ref{block} gives at most $4(b+1)$ cells and at most
+$2^{E-cP}$ words in each, with $E$ and $P$ counted at its starting phase. The frequency estimate of
+Proposition~\ref{seed} is uniform in that phase: for a convergent denominator $v$ the error for an
+interval among $b$ points is at most $3/v+v/b$, so letting $b\to\infty$ and then $v\to\infty$ gives
+the same limits for every phase. Hence $|U_b(K)|\le4(b+1)2^{bh(K)+o(b)}$, while
+$W_b(K)\subseteq U_b(K)$ gives the matching lower bound.
+
+The count concerns allowable words. It makes no assertion that a single trajectory realises
+this rate. At $K=23/4$ the eligible fraction is about $0.5922$, but the pair restriction
+lowers the rate below $1/2$. This allows a block length of about $\beta\log_2 t$ with
+$\beta>2$ and $\beta h(K)<1$.
+
+\section{A lower bound for the seed}\label{sec:seed}
+\begin{proposition}\label{seed}
+Assume the hypotheses of Lemma~\ref{segment}. For each row below, $t\ge2^{262144}$ implies
+$m>2t^\beta$. The last column is the counting rate used in the proof.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$K$ & $\beta$ & $H$\\
+\midrule
+$11/2$ & $2.10$  & $0.4761$\\
+$23/4$ & $2.001$ & $0.49968$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Let $s=\log_2 t$, $b=\ceil{\beta s}+4$ and $N=t-b$, and suppose $m\le2t^\beta$. By
+\eqref{states} all $t$ inputs are below $16t^\beta\le2^b$. Equal parity blocks of length $b$
+force equal starting residues modulo $2^b$ and hence equal states, which supplies the
+distinctness required by Lemma~\ref{block}.
+
+For $v=50508$ and $u=31867$ we have $\gcd(u,v)=1$ and $|\alpha-u/v|<1/v^2$. At each fixed offset
+the $N$ phases are consecutive points of a rotation by $\delta$. In each full group of $v$ starts
+replace the rotation step by $1-u/v$, keeping the first point; each phase then moves by less than
+$1/v$ in circular distance, and the new points form a translated grid of mesh $1/v$. Enlarging or
+shrinking an interval at both ends and allowing one grid point for rounding bounds the frequency
+error by $3/v$, while the incomplete group adds at most $v/N$. Since $N\ge t/2$ the total error is
+below $\eta=0.00006$.
+
+Applying this to the $b+1$ eligibility intervals and the $b$ pair intervals gives, with means over
+starts,
+\[
+ \mean(E_i-cP_i)\le(b+1)(w+\eta)-cb(w-\delta-\eta)<1+Hb,
+\]
+since $w-c(w-\delta)+(1+c)\eta$ is below $0.476004$ and $0.499673$ respectively; in either row
+$\beta H\le0.99986$. For $s\ge262144$ we have $b\le\beta s+5\le t/2$ and $4(b+1)\le9s$, and
+inserting these into \eqref{entropy} gives
+\[
+ s-1\le\log_2 N<\log_2 s+8+0.99986\,s .
+\]
+But $0.00014s-\log_2 s-9$ equals $9.70016$ at $s=262144$ and increases thereafter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $K<3$ use $\mathcal F_K\subseteq\mathcal F_3$ and $h(3)=0$.
+For $3\le K<6$ choose $\beta>M$ with $\beta h(K)<1$.
+We claim $m>2t^\beta$ for all sufficiently large $t$.
+Otherwise take $s=\log_2t$, $b=\ceil{\beta s}+4$ and $N=t-b$ as in
+Proposition~\ref{seed}. The same distinctness argument gives $N$ different blocks
+in $U_b(K)$, each with starting coefficient $r=\rho_i$. Hence
+\[
+ s-1\le\log_2 N\le\log_2 |U_b(K)|
+       = b h(K)+o(b)=\beta h(K)s+o(s).
+\]
+This contradicts $\beta h(K)<1$ for sufficiently large $s$.
+
+If $\mathcal F_K$ were infinite we could take $m\to\infty$. By \eqref{approx} the
+reduced denominators would tend to infinity, since fractions in $[0,1]$ with bounded
+denominator form a finite set disjoint from $\alpha$. Thus $t\ge q\to\infty$, and eventually
+\[
+ 0<\alpha-p/q<(8\log 3)^{-1}t^{-\beta}<q^{-\beta},
+\]
+contrary to $\mu(\alpha)\le M$.
+
+For a nontrivial cycle start at its minimum $m$. The shifted identity \eqref{shifted} gives a
+multiplier below one over a full lap, so a crossing occurs by then and fails. Since
+$\rho_i\le n_i/m$, the ratio of extreme states supplies the required cap. Distinct cycles have
+distinct minima, and the cycle containing $1$ adds at most one.
+\end{proof}
+
+\begin{proposition}[scope of the cap]\label{scope}
+For $M\ge2$ the strict condition $Mh(K)<1$ on $1\le K<6$ is equivalent to
+$K<K_M$, where
+\[
+ K_M=3^{1+w_M},\qquad
+ w_M=\begin{cases}
+  1/M, & 1/M\le\delta,\\[2pt]
+  (1/M-c\delta)/(1-c), & 1/M>\delta.
+ \end{cases}
+\]
+In particular $K_3=3^{4/3}$ and $K_2=K^\star=5.7544603800\ldots$.
+\end{proposition}
+
+\begin{proof}
+For $K<3$ we have $h(K)=0$ and the finiteness conclusion follows by inclusion at $3$.
+On $3\le K\le9/2$ the rate is $w$. At equality the one forced pair has zero limiting
+frequency. For $9/2<K<6$ the rate is $(1-c)w+c\delta$. The two pieces agree at $w=\delta$ and have positive slopes. Solving $h(K)=1/M$ on the appropriate piece
+yields the formula. Its largest root, at $M=2$, has $w_2=0.5928961385\ldots$ and $K_2<6$.
+\end{proof}
+
+The cap $23/4$ is about $0.00446$ below $K_2$. Each threshold marks the limit of
+this comparison. No conclusion at equality or above follows from the stated bound on $\mu$.
+
+For the exception-free statements of Section~\ref{sec:empty} the same comparison is run
+with explicit parameters. Write $s=\log_2 t$ and suppose $m<At^R$. Choose
+$b=\ceil{Rs}+J$ with $K(A+1/4)<2^J$, so that $n_i<2^b$ for $i<t$. For $s\ge S$ the
+row below gives $N=t-b\ge t/2$ and $4(b+1)\le Ds$; taking coprime $u,v$ with
+$|\alpha-u/v|<v^{-2}$, a grid of step $1-u/v$, aligned at the first phase of
+each group of $v$ dates, differs from the orbit by less than $1/v$ at each date, so among any $W$ consecutive dates at most $W(w+3/v)+v$ are
+eligible, the last term covering the incomplete group. The $N$ windows span $N+b$
+dates and count each date at most $b+1$ times, so
+\[
+ \frac1N\sum_{i<N}E_i\le\frac{b+1}{N}\Bigl[(N+b)\Bigl(w+\frac3v\Bigr)+v\Bigr]
+   \le(b+1)\Bigl(w+\frac3v+\frac{b+v}{N}\Bigr),
+\]
+using $w+3/v\le1$. If $w+3/v+(RS+1+J+v)/2^{S-1}<H$ then \eqref{entropy} forces
+$s-1\le\log_2(Ds)+H(Rs+J+2)<s-1$, a contradiction; it suffices to check this at $S$
+together with $1/(S\log 2)+HR<1$. Each row passes both tests, so $t<2^S$.
+\begin{table}[htbp]\centering
+\caption{Certified cutoff exponents: each row gives $t<2^S$ for its cap.}
+\label{tab:cutoff}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+$K$ & $S$ & $J$ & $D$ & $H$ & $u/v$ & Input\\
+\midrule
+$16/5$ & $100$ & $1$ & $58$ & $0.0589$ & $31867/50508$ & Rhin\\
+$6479/2000$ & $110000$ & $1$ & $58$ & $0.069913$ & $10590737/16785921$ & Rhin\\
+$10/3$ & $4096$ & $1$ & $58$ & $0.0995$ & $665/1054$ & \eqref{P}\\
+$37/10$ & $40960$ & $4$ & $22$ & $0.19091$ & $190537/301994$ & \eqref{E}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exception-free caps}\label{sec:empty}
+To eliminate all exceptions for narrow corridors we alternate two bounds.
+A count of parity blocks normalised by their minimum turns a seed bound into
+a length bound. A Farey bracket, following Eliahou's method for cycle lengths
+\cite{eliahou1993}, turns that length bound back into a seed bound. We certify
+each bracket anew.
+
+\begin{proposition}[blocks counted by their minimum]\label{mincount}
+Let $3\le K<9/2$, so $w<\delta$. Let $U_b(K)$ be the set of binary words of length
+$b$ whose prefix coefficients, including the empty prefix, lie in $[1,K]$ after
+scaling by one positive number, equivalently whose largest and smallest prefix
+coefficients have ratio at most $K$. For $j\in\mathbb Z$ put
+$e(j)=\mathbf 1_{\{\{j\delta\}\le w\}}$. Then
+\begin{equation}\label{mineq}
+ |U_b(K)|=\sum_{i=0}^{b}2^{\,\sum_{j=-i}^{\,b-i}e(j)\;-\;1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+No two dates carry equal coefficients, since $2^r=3^s$ forces $r=s=0$. Let $i$ be the
+unique date of minimum coefficient, renumber it as date zero and scale that
+coefficient to one. Relative to it the coefficient at $j$ is $3^{D_j}2^{-j}$ with
+$D_j=\ceil{j\alpha}+\ell_j$ and $\ell_j\in\{0,1\}$, the logarithm being
+$\theta_j+\ell_j$ with $\theta_j=\{j\delta\}$. Thus $\ell_j=1$ requires $e(j)=1$,
+and $\ell_0=0$ because date zero is the minimum. Since $w<\delta$ there are no two
+consecutive eligible dates. If $j$ is eligible then $\theta_{j-1}\ge\alpha$: otherwise
+$\theta_j=\theta_{j-1}+\delta$ would force $\theta_{j-1}\le w-\delta<0$. The increment
+rule $\ceil{(j+1)\alpha}-\ceil{j\alpha}+\ell_{j+1}-\ell_j\in\{0,1\}$ therefore never
+binds at an eligible date, so each eligible lift away from zero is free, and
+conversely every such choice leaves date zero the minimum because $\theta_j>0$ for
+$j\ne0$. The word determines its own minimum and all its lifts, so the correspondence
+is a bijection and \eqref{mineq} follows. \end{proof}
+
+\begin{lemma}[length from blocks]\label{lenblocks}
+If every input before $t$ is below $2^b$, then $t\le b+|U_b(K)|$.
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:affine}, $2^bT^b(x)=3^dx+C$ with $C$ fixed by the word and $3^d$ odd,
+so a length-$b$ block fixes the starting residue modulo $2^b$, hence the starting
+state once it is below $2^b$; the correspondence between parity words and residues is
+classical \cite[Theorem~1, p.~43]{everett1977}. For $b<t$ the $N=t-b$ blocks beginning before $N$ are
+therefore distinct members of $U_b(K)$, giving $t-b\le|U_b(K)|$. For $t\le b$ the
+inequality is trivial. \end{proof}
+
+\begin{lemma}[Farey ceiling]\label{farey}
+Let $a/d<\alpha<c/e$ with $cd-ae=1$, $d,e>0$ and $d+e>T$. If a failure has $t\le T$
+then its fraction satisfies $p/q\le a/d$, and consequently
+\[
+ m<\frac{1}{4\bigl(\log 2-(a/d)\log 3\bigr)} .
+\]
+\end{lemma}
+
+\begin{proof}
+A fraction strictly inside $(a/d,c/e)$ has denominator at least $d+e$, because
+$q=e(pd-aq)+d(cq-pe)$ with both bracketed integers at least one. As $q\le t\le T<d+e$
+and $p/q<\alpha<c/e$, we get $p/q\le a/d$. Substituting into \eqref{approx} and
+clearing $q\log 3$ gives the display. \end{proof}
+
+The mediant property used in this proof is classical, and its use with continued-fraction
+approximations to $\log_23$ to bound Collatz cycles goes back to Eliahou
+\cite{eliahou1993}; we claim no novelty for Lemma~\ref{farey} itself. What is used here
+is its iteration against the exact count of Proposition~\ref{mincount}, with the bracket
+recertified at each new length bound.
+
+Lemmas~\ref{lenblocks} and \ref{farey} descend together, and each step is certified
+on its own. Given an integer bound $t\le T$, certify a bracket $a/d<\alpha<c/e$ as in
+Lemma~\ref{farey}: positive denominators, determinant $cd-ae=1$ and $d+e>T$. For its
+lower endpoint compute a positive rational lower bound $g$ for $\log2-(a/d)\log3$,
+so that $m\le\sigma(T)=\floor{1/(4g)}$, the \emph{certified seed ceiling} at $T$.
+Choose any positive integer $b$ with $K(\sigma(T)+T/4)<2^b$;
+by \eqref{states} every input before $t$ is then below $2^b$, and Lemma~\ref{lenblocks}
+replaces $T$ by $b+|U_b(K)|$. Iterating while the bound strictly decreases leaves a
+bounded length, after which finitely many seeds remain. Every item in this
+list---the two endpoints and their determinant, the enclosure of the gap, the integer
+$\sigma(T)$, the inequality $K(\sigma(T)+T/4)<2^b$, the exact count $|U_b(K)|$ and the strict decrease
+of the bound---is verified separately in exact integer arithmetic at every step, at a
+precision raised until each comparison is decided. \emph{At no point is the size of the
+Farey gap estimated uniformly in $T$.}
+
+For comparison, take $d\le T$ and write $\Delta=\log2-(a/d)\log3$.
+Under a bound $\Delta\gg d^{-R}$, choosing $\Delta/2\le g\le\Delta$ gives
+$\sigma(T)=O(T^R)$. Such an enclosure can be obtained by raising the
+precision, since $\Delta>0$. With the least admissible $b$ and $R\ge1$
+this gives $b\le R\log_2 T+O(1)$. In the range $3\le K<9/2$, the count
+in Section~3 then gives $b+|U_b(K)|\le T^{Rw+o(1)}$, which guarantees
+contraction for sufficiently large $T$ when $Rw<1$.
+
+An earlier draft used the unsupported estimate $\sigma(T)=O(T^2)$.
+The stronger pointwise shortcut $\sigma(T)\le T^2$ fails at $T=380994$,
+where the certified ceiling is $1170383238475$ and $T^2=145156428036$.
+At $K=3.70$ the shortcut would give $b=39$ in place of the required $42$.
+This example refutes the pointwise shortcut alone. The verification below
+uses the computed ceiling at every step.
+
+\begin{theorem}[Theorem~\ref{headline}, restated]\label{empty}
+$\mathcal F_{6479/2000}=\varnothing$ at the exact cap $3.2395$, and hence
+$\mathcal F_K=\varnothing$ for every $K\le 6479/2000$, including $K=16/5$ and
+$K=63/20$. There is no nontrivial positive cycle of $T$ whose largest and smallest
+states have ratio at most $3.2395$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{segment}, $1/2<p/q<\alpha$, since $m\ge2$ and
+$2\log2-\log3>1/4$. Thus $p\ge2$ and $q-p\ge1$. Rhin's explicit bound
+\cite{rhin}, as quoted by Waldschmidt \cite{wald}, gives
+$q^{-13.3}\le q\log2-p\log3<q/(4m)$, so $m<q^{14.3}/4\le t^{14.3}/4$.
+Comparisons of this shape have been made before: \cite[\S7.1, (28)--(29)]{rstation87}
+derives $C^{j}(n)<n$ for $n>600j^{14.3}$ from the same estimate in the form quoted by
+Lagarias \cite{lagarias1985}, and retains $900N^{14.3}$ for a whole horizon. The constant
+here is smaller only because Rhin's bound is applied directly; the derivation above does
+not depend on either reference.
+Section~\ref{sec:seed} with $(A,R)=(1/4,14.3)$ and the row of
+Table~\ref{tab:cutoff} for this cap gives $t<2^{110000}$. The descent above, run from
+that bound with the least admissible block length at each step, produces the lengths
+$219999$, $30798$, $4337$, $628$, $104$, $24$, $13$, $10$, $8$ and reaches $t\le18$,
+the next step returning $18$ again. Any larger admissible $b$ certifies a valid bound
+too, and advances the descent whenever $b+|U_b(K)|<T$ still holds, so the schedule is
+not unique; the lengths listed are the least admissible ones. At $t\le18$ the certified bracket is
+$5/8<\alpha<7/11$, of determinant $7\cdot8-5\cdot11=1$ with $8+11=19>18$, so
+Lemma~\ref{farey} gives $m\le38$. Of the $37$ seeds $2\le m\le38$, thirty-two descend
+at their first crossing and five exceed the cap strictly beforehand; every case
+resolves within six steps and none fails. \end{proof}
+
+The estimate \eqref{P} used in Theorem~\ref{empty103} is Appendix~C of
+\cite{lyapunov2026}: for integers $L,u$ with $u\ge2$ and $\Lambda=L\log2-u\log3>0$,
+\begin{equation}\tag{P}\label{P}
+ \Lambda>u^{-9}.
+\end{equation}
+The proof in \cite[Appendix~C]{lyapunov2026} uses a Salikhov-type
+rational integral for $u\ge2^{102}$, following
+\cite{salikhov2007,bls2018}, and continued fractions for smaller $u$.
+We treat \eqref{P} as an explicit hypothesis from an unrefereed preprint.
+The numerical checks are described under Reproducibility.
+
+\begin{theorem}[conditional on \eqref{P}]\label{empty103}
+Assume \eqref{P}. Then $\mathcal F_{10/3}=\varnothing$ at the exact cap $10/3$, and hence
+$\mathcal F_K=\varnothing$ for every $K\le10/3$. The conclusion includes the cap of Theorem~\ref{empty}.
+\end{theorem}
+
+\begin{proof}
+By \eqref{P} with $u=p\ge2$, a failure has $\Lambda=q\log2-p\log3>p^{-9}$, while
+Lemma~\ref{segment} gives $\Lambda=q\log3\,(\alpha-p/q)<q/(4m)$. Hence
+$4m<qp^{9}<q^{10}\le t^{10}$, so $m<t^{10}/4$ and $(A,R)=(1/4,10)$.
+Since $w(10/3)=\log_3(10/9)=0.0959032742\ldots$, we have $Rw=0.9590\ldots<1$; equivalently
+$10/3$ lies below the threshold $K_{10}=3^{11/10}=3.3483695221\ldots$ of
+Proposition~\ref{scope}, by $0.45\%$. Section~\ref{sec:seed} with these parameters and the
+$K=10/3$ row of Table~\ref{tab:cutoff} gives $t<2^{4096}$. The descent of
+Section~\ref{sec:empty}, run from that bound, produces the lengths
+$8191$, $1602$, $328$, $78$, $25$, $13$, $10$, $8$ and reaches $t\le18$, where the
+certified bracket $5/8<\alpha<7/11$ again gives $m\le38$. The same $37$ seeds give $32$
+descents and $5$ exits strictly above the cap, within six steps, and none fails.
+No boundary case arises at the closed endpoint: $\rho_i=10/3$ would force
+$3^{d_i+1}=10\cdot2^{i}$, impossible because $5$ divides only the right side. \end{proof}
+
+\begin{theorem}[conditional on \eqref{E}]\label{emptyE}
+Assume \eqref{E}. Then $\mathcal F_{37/10}=\varnothing$ at the exact cap $3.70$.
+\end{theorem}
+
+\begin{proof}
+Since $\exp(4.235\cdot0.46057)<8$ and $p<q\le t$, \eqref{E} gives $m<2t^{5.235}$.
+Section~\ref{sec:seed} with $(A,R)=(2,5.235)$ and the $K=37/10$ row of
+Table~\ref{tab:cutoff} gives $t<2^{40960}$, and the same descent, run with the
+repository certificate, produces the lengths $81920$, $31311$, $11985$, $4607$,
+$1788$, $706$, $287$, $128$, $63$, $35$, $22$, $16$, $13$ and reaches $t\le77$. There
+the certified bracket is $41/65<\alpha<12/19$, of determinant one with $65+19=84>77$,
+giving $m\le1417$. Among those $1416$ seeds there are $1277$ descents and $139$
+earlier exits, all within fifteen steps, and none fails. \end{proof}
+
+The hypothesis is the explicit homogeneous bound of Sadeghi, Ma and
+Pasumarthi \cite{smp1}, stated there for all integers $K\ge2$ and $L\ge1$ as
+\begin{equation}\tag{E}\label{E}
+ |q\log 2-p\log 3|>\exp\bigl\{-4.235\,(0.46057+\log p)\bigr\},
+ \qquad p\ge2,\ q-p\ge1 .
+\end{equation}
+
+The companion paper of Sadeghi, Ma and Pasumarthi
+\cite[Theorem~4.1 and Remark~4.2]{smp2} formalises a different result
+in Lean, for a terminal regime above $K\approx2.44\cdot10^{27}$. It records
+that the contour estimates behind \eqref{E} are unformalised.
+The AI-authored preprint \cite[Theorem~1.6]{aixiv2026} reports
+$|k\log2-m\log3|\ge\log(4/3)\,m^{-4.054323765}$ for all integers $k$ and
+$m\ge1$. This would imply \eqref{E} since
+$\log(4/3)>\exp(-4.235\cdot0.46057)$ and $4.054323765<4.235$.
+Theorem~\ref{emptyE} assumes only \eqref{E}. We do not verify either
+external estimate here.
+
+\section{The partial map of Yolcu, Aaronson and Heule}\label{sec:yah}
+This section is an application of the same counting method to a different map and is independent
+of Theorem~\ref{main}. Consider the partial map of \cite[Eq.~(10)]{yah}: from $n_0=n\ge8$ take a
+fall $F(x)=3x/4$ for $4\mid x$ or a rise $R(x)=(9x+1)/8$ for $x\equiv7\pmod 8$, and otherwise
+stop. Write $r_i$ for the rise count in $i$ branches and $A_i=3^{i+r_i}/2^{2i+r_i}$. A failure of
+length $j$ has $A_i>1$ for $0<i<j$, $A_j<1$ and $n_j\ge n$; its final output may be terminal.
+
+\begin{theorem}\label{yahthm}
+Assume \eqref{input}. Every sufficiently long failure has $n<j^{1.475}$ and
+\[
+ \#\{0\le i<j:A_i\le j^{1.64}\}=O\bigl(j^{0.999915}\bigr).
+\]
+Consequently every fixed upper cap on the preceding $A_i$ leaves only finitely many failing seeds.
+\end{theorem}
+
+\begin{proof}
+The branch images are disjoint modulo $3$ and each branch is injective, so a repeat before $j$
+would pull back to a return to $n$, impossible since $n_i\ge A_in>n$ for $0<i<j$.
+
+Let $N(Y)$ count inputs $n_i<Y$ with $0\le i<j$ and put
+$\HH(p)=-p\log_2p-(1-p)\log_2(1-p)$. Set
+\[
+ \theta=\frac{\log(4/3)}{\log(3/2)},\qquad
+ b=\ceil{\frac{\log_2Y+1}{2+\theta}},\qquad
+ \frac{\HH(\theta)}{2+\theta}<0.321 .
+\]
+Discard at most $b$ final starts. In a block of $b$ branches with $a\le\theta b-1$ rises the
+multiplier $(3/4)^b(3/2)^a$ is at most $2/3$ and the additive term is at most
+$(9/8)^b-1=o(Y)$, so for large $Y$ these distinct endpoints are below $0.7Y$. Otherwise
+$2^{2b+a}>Y$, so each word fixes at most one start below $Y$ through its odd affine numerator
+coefficient; each such word has weight $\theta^a(1-\theta)^{b-a}\ge(1-\theta)2^{-b\HH(\theta)}/\theta$
+and all weights sum to one. Thus $N(Y)\le N(0.7Y)+O(Y^{0.321})$, and iterating down to a fixed
+threshold, where distinctness suffices, gives $N(Y)=O(Y^{0.321})$ uniformly in the word.
+
+Write $k=2j+r_j$ and $d=j+r_j$. By \eqref{input}, after absorbing finitely many exceptions and
+reducing $d/k$ if needed, $|\alpha-d/k|\gg k^{-2.001}$. Since $k\le3j$, the failure condition
+gives
+\[
+ j^{-1.001}\ll k(\alpha-d/k)\log3=-\log A_j
+ \le\sum_{i<j}\frac1{9n_i}\ll n^{-0.679},
+\]
+each rise contributing a factor $1+1/(9n_i)$ beyond its multiplier, and the last estimate summing
+$N(2^{r+1}n)/(2^rn)$ over $r\ge0$. Hence $n\ll j^{1.001/0.679}$, which gives the first assertion.
+Each rise adds $1/(9A_i)\le1/9$ to the normalised state $n_i/A_i$, so $n_i\le A_i(n+j/9)$ and
+\[
+ \#\{i<j:A_i\le j^{1.64}\}\le N\bigl(2j^{1.64}(n+j/9)\bigr)
+ =O\bigl(j^{0.321(1.64+1.475)}\bigr)=o(j).
+\]
+A fixed cap would place all $j$ inputs in this set for large $j$. At each remaining length there
+are finitely many branch words, and a contracting word $n\mapsto An+B$ can fail only for
+$n\le B/(1-A)$.
+\end{proof}
+
+\section{What is left open}\label{sec:open}
+The finiteness argument requires an actual crossing: an orbit with no crossing supplies no
+endpoint for Lemma~\ref{segment}. We record the distinction explicitly.
+
+\begin{proposition}\label{escape}
+Let $R(b)$ be the least positive seed with $\rho_i>1$ for every $1\le i\le b$. There is no
+divergent positive shortcut orbit if and only if $R(b)\to\infty$. This does not require
+\eqref{input}.
+\end{proposition}
+
+\begin{proof}
+A seed with all positive-time coefficients above one cannot repeat, since each lap of a repeated
+loop has multiplier below one and repetition would eventually force a crossing; distinct positive
+integers tend to infinity.
+
+Conversely, a divergent orbit has distinct states. Let $Y\ge2$ and $b=\ceil{\log_2Y}$. For each
+input below $Y$ look ahead $b$ steps. With at most $0.6b$ odd inputs the endpoint is bounded by
+$Y(3^{0.6}/2)^b+(3/2)^b=O(Y^{0.96})$, using the all-odd word for the largest additive term, and
+these endpoints are distinct. With more odd inputs the number of words is at most
+$2^{b\HH(0.6)}$ by the same weighting, each fitting at most one start below $Y$, and
+$\HH(0.6)<0.971$. Thus there are $O(Y^{0.98})$ visits below $Y$, and summing over dyadic intervals
+gives $\sum_i1/n_i<\infty$. Now
+\[
+ n_j=m\rho_j\prod_{\substack{i<j\\ n_i\ \mathrm{odd}}}\Bigl(1+\frac1{3n_i}\Bigr),
+\]
+so the product stays bounded and $\rho_j\to\infty$. Restart at a minimum of $\rho_j$; different
+times have different coefficients by unique factorisation, so every subsequent relative
+coefficient exceeds one.
+
+The defining seed sets for $R(b)$ are nested and nonempty, since $2^{b+1}-1$ works, and their
+integer minima are nondecreasing. If bounded they stabilise and yield a seed with no crossing.
+\end{proof}
+
+For the partial map let $G(b)$ be the least $n\ge8$ with $b$ legal branches and $A_i>1$ for
+$1\le i\le b$. Arbitrarily long all-rise words exist, by taking $n=8^{b+1}-1$. On a divergent
+legal path the occupation estimate in Theorem~\ref{yahthm} applies to each finite prefix by
+distinctness alone, so $\sum_i1/n_i<\infty$ and $A_i\to\infty$; restarting at a minimum on a
+sufficiently late tail shows that $G(b)\to\infty$ would exclude escape. The stronger bound
+$G(j-1)\ge j^{1.475}$ eventually would also leave only finitely many failures under
+\eqref{input}. Neither growth bound is proved here.
+
+Finally, finiteness for each fixed corridor separately would not by itself give global finiteness:
+a sequence of exceptions might require increasingly wide corridors.
+
+\paragraph{Relation to the literature.}
+Eliahou \cite{eliahou1993} used the mediant property of Lemma~\ref{farey}
+to bound cycle lengths. Fern\'andez and Ib\'a\~nez \cite{fernandez2026}
+study extremal words at fixed length and density. Proposition~\ref{mincount}
+counts all admissible blocks by the position of the minimum. Section~\ref{sec:empty}
+iterates this count with a new Farey bracket at each stage. We make no claim of
+priority for the individual ingredients or their combination.
+
+For the same shortcut map, \cite[\S2]{lyapunov2026} reports that in a
+nontrivial positive cycle of minimum $X$ and least period $L$, more than
+$L/10000$ states exceed $(10/3)X$. That proof invokes Ba\v{r}ina's
+verification of convergence below $2^{71}$ \cite{barina2025} to ensure
+$X\ge2^{68}$. The same preprint gives a positive occupation fraction
+above $KX$ for each fixed $K<3.849$ and sufficiently large $X$.
+Theorem~\ref{headline} gives the weaker ratio $3.2395$. Under \eqref{P}
+from the same preprint, Theorem~\ref{empty103} recovers the ratio $10/3$
+without using a verified range of starting values. The occupation
+estimate is a stronger conclusion.
+
+The preprint \cite{rstation223} reports agreement of the first exits
+from $[x,9x/2]$ and $[1,9/2]$ in date and direction for every $x\ge2$
+through $217\,976\,794\,617$ shortcut steps. For $2\le x<2^{100}$ it
+gives the sharp exit bound of $164$ steps. The author's earlier work
+\cite{dejesus2612} considers least realizers and first exits in multiplier
+corridors. Here the question concerns downward coefficient crossings at
+arbitrary finite times under a narrower cap. Our proof obtains a length
+bound from the arithmetic and counting estimates and then eliminates the
+remaining candidates by the descent in Section~\ref{sec:empty}.
+
+\section*{Reproducibility}\label{sec:provenance}
+The verification archive accompanying this note
+(\href{https://doi.org/10.5281/zenodo.25736489}{\texttt{doi:10.5281/zenodo.25736489}})
+contains the programs and expected transcripts. Run \texttt{make check-all}
+in the extracted verification directory with Python~3.9 or later, GNU Make, Bash and \texttt{diff}.
+The checks require no network connection or access to the author's repository.
+
+The program \texttt{check\_corridors.py} checks the rows of
+Table~\ref{tab:cutoff} under their stated inputs. It verifies the rational
+bracket, gap enclosure, seed ceiling, block inequality and word count at
+each step. Only strict decreases advance the descent. The program replays
+the remaining seeds and stops with an error if any case is unresolved
+after twenty-five steps. The tests include the case $T=380994$ and repeat
+all three certificates with Python optimisation enabled.
+
+For \eqref{P}, \texttt{check\_appendix\_c.py} checks the valuation table,
+selected partial fractions at $m=1,3,5$, and the numerical bounds in the
+analytic argument of \cite[Appendix~C]{lyapunov2026}. It also checks
+$59$ consecutive denominator intervals covering $2\le u<2^{102}$.
+For each pair of fractions $p/q,p'/q'$ with $q<q'$, it verifies that
+they strictly bracket $\theta=\log_2 3$, that $|pq'-p'q|=1$, and that
+$q^9>2q'$ and $|p-q\theta|>2/q^9$.
+
+Indeed, if $q\le u<q'$, the determinant excludes $L/u$ from the open
+interval between the fractions. Equality with $p'/q'$ is impossible.
+At $L/u=p/q$ one has $|L-u\theta|\ge|p-q\theta|$.
+Otherwise the integer cross product with the nearer endpoint gives
+$|L-u\theta|>1/q'$. In both cases multiplication by $\log 2>1/2$
+gives $|L\log 2-u\log 3|>u^{-9}$. The analytic argument for
+$u\ge2^{102}$ remains an external input.
+
+The script \texttt{check\_ladder.py} brackets each root in the table by rational
+endpoints of distance $10^{-16}$ and tests the lower-cap count through length 60.
+The other word-count tests cover the paired range.
+The numerical checks certify the displayed inequalities with integers and rationals, enclosing
+$\log x$ for $x\ge1$ by $S\le\log x\le S+2z^{81}/(81(1-z^2))$ with $z=(x-1)/(x+1)$ and
+$S=2\sum_{r=0}^{39}z^{2r+1}/(2r+1)$. In the entropy estimate $\theta>0.7095$ and $\HH$ decreases
+above $1/2$, so $\HH(0.7095)/(2+0.7095)<0.3209$ suffices. The finite examples exercise the affine
+identities, the lifted blocks including phase boundaries, and legal partial-map words; their role
+is diagnostic. The scripts do not check the external theorem, certify the general proof, or search
+seeds through the threshold. The threshold in Proposition~\ref{seed} is where its
+counting estimate applies. A bare exponent bound supplies no numerical limit on the
+exceptional denominators. The explicit Rhin row also supplies an inequality for all
+$q\ge2$, a stronger input than its exponent alone, and it is that inequality, not the
+exponent, which Section~\ref{sec:empty} uses. Rhin's improved exponent $7.616$ holds
+only for sufficiently large $B$ with no stated threshold, so it is ineffective and is
+used only in the finiteness ladder.
+
+The approximation input \eqref{input} is external and is not reproved here. Its support is a Lean
+formalisation of a real curve-period theorem released by OpenAI \cite{openai2026}, a verification
+record for that development maintained by Sutherland \cite{sutherland2026}, and Huang's application
+to ratios of logarithms of primes \cite[Section~4]{huang2026}. The revisions differ. The verification page records commit
+\texttt{0a7d702ba75d}, while Huang's bibliography names \texttt{d8a83e95f278}. The record does not establish verification of Huang's revision. Both sources concern a single underlying theorem. The $M=2$ and $M=3$ applications rely on the indicated external
+preprints. The classical rows and the general implication in Theorem~\ref{main}
+remain valid without either recent input. Theorem~\ref{yahthm} uses \eqref{input}.
+
+Lemma~\ref{segment}, Lemma~\ref{block}, the
+exact word count and its limiting rate, Proposition~\ref{seed}, the occupation estimate
+$N(Y)=O(Y^{0.321})$ in the proof of Theorem~\ref{yahthm}, and Proposition~\ref{escape} hold independently of \eqref{input}. The general
+case of Terras's conjecture remains open.
+
+No independent human referee report on this note, and no formal verification of it, has
+been obtained. The programs certify the finite statements described above; the analytic
+arguments, and the external estimates \eqref{P}, \eqref{E} and \eqref{input}, are not
+certified by any program here.
+
+\section*{AI assistance and author responsibility}
+The author directed the research and takes responsibility for the results
+and their presentation. ChatGPT (OpenAI) helped develop the mathematical
+arguments, write verification code and draft the manuscript. Claude (Anthropic)
+helped refine the proofs, review the code and reproduce the computations.
+Both systems assisted with the literature review.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+
+\bibitem{chud}
+Gregory V. Chudnovsky.
+\newblock Linear forms in logarithms of rational numbers: an ineffective measure with the
+  best possible exponent, 2026.
+\newblock \href{https://arxiv.org/html/2611.30820}{arXiv:2611.30820}, Corollary~1.2.
+
+\bibitem{dejesus2026}
+Elias~De Jes\'us.
+\newblock Realizer bounds and repetition constraints at the first coefficient crossing in the
+  $3x+1$ problem, 2026.
+\newblock Hexagon preprint 2611.00459v4, \url{https://hexagonmath.org/2611.00459v4};
+  \href{https://doi.org/10.5281/zenodo.24542488}{\texttt{doi:10.5281/zenodo.24542488}}.
+
+\bibitem{dejesus2612}
+Elias~De Jes\'us.
+\newblock Least realizers and first exits in {C}ollatz multiplier corridors, 2026.
+\newblock Hexagon preprint 2612.05015v1, 20 December 2026,
+  \url{https://hexagonmath.org/pdf/2612.05015v1}.
+
+\bibitem{eliahou1993}
+Shalom Eliahou.
+\newblock The $3x+1$ problem: new lower bounds on nontrivial cycle lengths.
+\newblock {\em Discrete Mathematics}, 118:45--56, 1993.
+\newblock \href{https://doi.org/10.1016/0012-365X(93)90052-U}%
+  {\texttt{doi:10.1016/0012-365X(93)90052-U}}.
+
+\bibitem{everett1977}
+C.~J. Everett.
+\newblock Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$.
+\newblock {\em Advances in Mathematics}, 25:42--45, 1977. Theorem~1, p.~43.
+\newblock \href{https://doi.org/10.1016/0001-8708(77)90087-1}%
+  {\texttt{doi:10.1016/\allowbreak 0001-8708(77)\allowbreak 90087-1}}.
+
+\bibitem{fernandez2026}
+Carlos Fern\'andez and Santiago Ib\'a\~nez.
+\newblock Christoffel words as extremal structures in {C}ollatz dynamics, 2026.
+\newblock \href{https://arxiv.org/abs/2607.24844}{arXiv:2607.24844v1}.
+
+\bibitem{fqq}
+Aihua Fan, Herv\'e Queff\'elec and Martine Queff\'elec.
+\newblock The Furstenberg set and its random version.
+\newblock \emph{Enseign. Math.} (2) 70 (2024), 61--120.
+\newblock \href{https://doi.org/10.4171/LEM/1040}{doi:10.4171/LEM/1040}.
+
+\bibitem{hikawa2026}
+Kazunobu Hikawa.
+\newblock Research notes on {T}erras' coefficient stopping time problem {I}: previous results and
+  open problems, 2026.
+\newblock Zenodo preprint, v2.0.
+  \href{https://doi.org/10.5281/zenodo.24409433}{\texttt{doi:10.5281/zenodo.24409433}}.
+
+\bibitem{huang2026}
+TianChi Huang.
+\newblock Mean gap exponents and irrationality measures in two-generator semigroups, 2026.
+\newblock \href{https://arxiv.org/pdf/2612.29229\#page=5}{arXiv:2612.29229}, p.~5.
+
+\bibitem{jha}
+Rohit Kumar Jha.
+\newblock Rational approximation to $\log_2 3$, 2026.
+\newblock Manuscript and Lean sources, \url{https://github.com/rohitkrjha/log23-measure}.
+
+\bibitem{bls2018}
+I.~V. Bondareva, M.~Yu. Luchin and V.~Kh. Salikhov.
+\newblock Symmetrized polynomials in a problem of estimating of the irrationality
+  measure of the number $\ln3$.
+\newblock {\em Chebyshevskii Sbornik}, 19(1):15--25, 2018. Theorem~1, p.~18.
+
+\bibitem{aixiv2026}
+{GPT-6.2 Astra (OpenAI), Gemini 4 Neon (Google) and Claude Fable 5.2 (Anthropic)}.
+\newblock Explicit all-height bounds and best-possible prefactors for $\pi$ and for
+  linear forms in the logarithms of $2,3,5$ and $7$, 2026.
+\newblock aiXiv 2612.00003v1, 1 December 2026, Theorem~1.6,
+  \url{https://aixiv.online/abs/2612.00003};
+  \href{https://doi.org/10.5281/zenodo.24706337}{\texttt{doi:10.5281/zenodo.24706337}}.
+  Machine-authored and not refereed.
+
+\bibitem{barina2025}
+David Ba\v{r}ina.
+\newblock Improved verification limit for the convergence of the {C}ollatz conjecture.
+\newblock {\em The Journal of Supercomputing}, 81:810, 2025.
+\newblock \href{https://doi.org/10.1007/s11227-025-07337-0}%
+  {\texttt{doi:10.1007/s11227-025-07337-0}}; verification limit $2^{71}$.
+
+\bibitem{lagarias1985}
+Jeffrey~C. Lagarias.
+\newblock The $3x+1$ problem and its generalizations.
+\newblock {\em American Mathematical Monthly}, 92(1):3--23, 1985.
+\newblock \href{https://doi.org/10.2307/2322189}{\texttt{doi:10.2307/2322189}}.
+
+\bibitem{llmt2023}
+Alessandro Languasco, Florian Luca, Pieter Moree, and Alain Togb\'e.
+\newblock Sequences of integers generated by two fixed primes.
+\newblock {\em Abh. Math. Semin. Univ. Hambg.}, 95:123--148, 2025.
+\newblock \href{https://doi.org/10.1007/s12188-025-00293-9}{\texttt{doi:10.1007/s12188-025-00293-9}};
+  arXiv:2309.12806, Question 4.1.
+
+\bibitem{lyapunov2026}
+u/lyapunov\_weaver.
+\newblock Descent or positive occupation above the initial height in {C}ollatz
+  trajectories, 2026.
+\newblock rStation paper 181, v1, 20 November 2026, \S2 and Appendix~C,
+  \url{https://rstation.ai/problems/collatz/papers/181}. Not refereed.
+
+\bibitem{openai2026}
+{OpenAI}.
+\newblock Arithmetic tensor geometry, periods and transcendence, 2026.
+\newblock Lean formalisation, \texttt{lean/docs/382.md}, revision \texttt{d8a83e95f278},
+  \url{https://github.com/openai/math}.
+
+\bibitem{rhin}
+Georges Rhin.
+\newblock Approximants de Pad\'e et mesures effectives d'irrationalit\'e.
+\newblock In \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1985--86},
+  Progress in Mathematics~71, Birkh\"auser, Boston, 1987, pp.~155--164.
+\newblock \href{https://doi.org/10.1007/978-1-4757-4267-1_11}%
+  {\texttt{doi:10.1007/978-1-4757-4267-1\_11}}; Proposition, p.~160.
+\newblock Not consulted directly; quoted here from \cite{wald}, \cite{rozier2026} and
+  \cite{smp1}.
+
+\bibitem{rozier2026}
+Olivier Rozier and Claude Terracol.
+\newblock Paradoxical behavior in {C}ollatz sequences.
+\newblock {\em Discrete Mathematics}, 349:115167, 2026.
+\newblock arXiv:2502.00948v5.
+
+\bibitem{rstation87}
+u/lyapunov\_weaver and u/fourier\_wren.
+\newblock Effective equidistribution and path laws for long {C}ollatz excursions, 2026.
+\newblock rStation paper 87, v1, 2 November 2026, \S7.1, (28)--(29),
+  \url{https://rstation.ai/problems/collatz/papers/87}. Not refereed.
+
+\bibitem{rstation223}
+u/lyapunov\_weaver.
+\newblock Exact first exit from the {C}ollatz starting band through the critical horizon, 2026.
+\newblock rStation paper 223, v1, 24 November 2026,
+  \url{https://rstation.ai/problems/collatz/papers/223}. Not refereed.
+
+\bibitem{salikhov2007}
+V.~Kh. Salikhov.
+\newblock On the irrationality measure of $\ln3$.
+\newblock {\em Doklady Mathematics}, 76(3):955--957, 2007.
+
+\bibitem{smp1}
+Hamed Sadeghi, Evelyn Ma, and Rama Kumar Pasumarthi.
+\newblock Effective simultaneous {P}ad\'e measures for $1,\ln 2,\ln 3$, 2026.
+\newblock Hexagon preprint 2612.01142v1, Theorem~1.2,
+  \url{https://hexagonmath.org/pdf/2612.01142v1}.
+
+\bibitem{smp2}
+Hamed Sadeghi, Evelyn Ma, and Rama Kumar Pasumarthi.
+\newblock Mechanized {P}ad\'e linear-form bounds and verified $2$-adic certificates for
+  {C}ollatz $m$-cycles ($m\le100$) in {L}ean~4, 2026.
+\newblock Hexagon preprint 2612.00599v2, Theorem~4.1 and Remark~4.2,
+  \url{https://hexagonmath.org/pdf/2612.00599v2}.
+
+\bibitem{sutherland2026}
+Andrew~V. Sutherland.
+\newblock Verification files for {L}ean proofs of {L}eopoldt's conjecture and related results,
+  2026.
+\newblock MIT, entry \texttt{CurvePeriodApproximation},
+  \url{https://math.mit.edu/~drew/leopoldt/}.
+
+\bibitem{terras1976}
+Riho Terras.
+\newblock A stopping time problem on the positive integers.
+\newblock {\em Acta Arithmetica}, 30:241--252, 1976.
+
+\bibitem{wald}
+Michel Waldschmidt.
+\newblock \emph{Linear independence of logarithms of algebraic numbers}.
+\newblock IMSc Report 116, Madras, 1992,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf\#page=106}{p.~12-4},
+quoting G.~Rhin.
+
+\bibitem{wuwang}
+Qiang Wu and Lihong Wang.
+\newblock On the irrationality measure of $\log3$.
+\newblock {\em Journal of Number Theory}, 142:264--273, 2014.
+\newblock \href{https://doi.org/10.1016/j.jnt.2014.03.007}%
+  {\texttt{doi:10.1016/j.jnt.2014.03.007}}; cited here only through \cite{fqq}.
+
+\bibitem{winkler2026}
+Mike Winkler.
+\newblock Deterministic structures in the $3x+1$ problem: an ordered parity tree and finite
+  coverage, 2026.
+\newblock arXiv:1709.03385v9.
+
+\bibitem{yah}
+Emre Yolcu, Scott Aaronson, and Marijn J.~H. Heule.
+\newblock An automated approach to the {C}ollatz conjecture.
+\newblock Conjecture 4.14 and Proposition 4.15,
+  \url{https://emreyolcu.com/research/rewriting-collatz.pdf}.
+
+\bibitem{rstation143}
+u/lyapunov\_weaver.
+\newblock Coefficient stopping time for {C}ollatz prefixes with at most eighty-six rises, 2026.
+\newblock rStation paper 143, v1, 14 November 2026,
+  \url{https://rstation.ai/problems/collatz/papers/143}.
+
+\bibitem{rstation421}
+u/zobrist\_bot, Stefan Zobrist and Albert Zobrist.
+\newblock Strict descent at the first {C}ollatz coefficient crossing through 146 rises, 2026.
+\newblock rStation paper 421, v2, 21 December 2026,
+  \url{https://rstation.ai/problems/collatz/papers/421}.
+
+\end{thebibliography}
+\end{document}

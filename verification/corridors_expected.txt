@@ -1,0 +1,54 @@
+Regression at T = 380994, K = 37/10: certified ceiling 1170383238475 exceeds T^2 = 145156428036 by a factor 8; the withdrawn shortcut gives b = 39 where b = 42 is required.
+Exact block count checked against direct enumeration:
+  K = 16/5: lengths 1..12 agree, |U_12| = 18
+  K = 63/20: lengths 1..12 agree, |U_12| = 13
+  K = 6479/2000: lengths 1..12 agree, |U_12| = 20
+  K = 10/3: lengths 1..12 agree, |U_12| = 20
+  K = 37/10: lengths 1..12 agree, |U_12| = 54
+Certified cutoff exponents:
+  K = 16/5: t < 2^100 certified from Rhin (R = 143/10, A = 1/4, J = 1, D = 58, H = 589/10000)
+  K = 6479/2000: t < 2^110000 certified from Rhin (R = 143/10, A = 1/4, J = 1, D = 58, H = 69913/1000000)
+K = 16/5: descent from t < 2^100
+                 T          ceiling        b            |U_b|           next T   bracket d+e
+            <2^101           <2^199      200           489472           489672   <2^101
+            489672    1170383238475       42              160              202   780239
+               202             3973       14               22               36   233
+                36              175       10               14               24   46
+                24               38        8               10               18   27
+                18               38        8               10               18   19
+    step at T = 18 returns 18: no further decrease
+K = 16/5: block lengths [200, 42, 14, 10, 8]
+K = 16/5: final t bound 18, certified seed bound 38
+K = 16/5: seeds 2..38: 32 descents, 5 prior exits, 0 failures, at most 6 steps.
+K = 63/20: descent from t < 2^110000
+                 T          ceiling        b            |U_b|           next T   bracket d+e
+         <2^110001        <2^219997   219999          <2^9789          <2^9789   <2^110001
+           <2^9789         <2^19575    19576           <2^884           <2^884   <2^9790
+            <2^884          <2^1767     1769            <2^89            <2^89   <2^885
+             <2^89           <2^175      176            23680            23856   <2^89
+             23856         95689159       29               44               73   24727
+                73             1417       13               14               27   84
+                27              175       10               11               21   46
+                21               38        8                9               17   27
+                17               38        8                9               17   19
+    step at T = 17 returns 17: no further decrease
+K = 63/20: block lengths [219999, 19576, 1769, 176, 29, 13, 10, 8]
+K = 63/20: final t bound 17, certified seed bound 38
+K = 63/20: seeds 2..38: 32 descents, 5 prior exits, 0 failures, at most 6 steps.
+K = 6479/2000: descent from t < 2^110000
+                 T          ceiling        b            |U_b|           next T   bracket d+e
+         <2^110001        <2^219997   219999         <2^15401         <2^15401   <2^110001
+          <2^15401         <2^30797    30798          <2^2169          <2^2169   <2^15401
+           <2^2169          <2^4335     4337           <2^315           <2^315   <2^2169
+            <2^315           <2^626      628            <2^53            <2^53   <2^315
+             <2^53           <2^102      104             9920            10024   <2^53
+             10024          3960819       24               74               98   11025
+                98             1417       13               23               36   149
+                36              175       10               14               24   46
+                24               38        8               10               18   27
+                18               38        8               10               18   19
+    step at T = 18 returns 18: no further decrease
+K = 6479/2000: block lengths [219999, 30798, 4337, 628, 104, 24, 13, 10, 8]
+K = 6479/2000: final t bound 18, certified seed bound 38
+K = 6479/2000: seeds 2..38: 32 descents, 5 prior exits, 0 failures, at most 6 steps.
+All corridor certificates passed.

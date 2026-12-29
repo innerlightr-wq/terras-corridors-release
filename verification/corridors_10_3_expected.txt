@@ -1,0 +1,25 @@
+Regression at T = 380994, K = 37/10: certified ceiling 1170383238475 exceeds T^2 = 145156428036 by a factor 8; the withdrawn shortcut gives b = 39 where b = 42 is required.
+Exact block count checked against direct enumeration:
+  K = 16/5: lengths 1..12 agree, |U_12| = 18
+  K = 63/20: lengths 1..12 agree, |U_12| = 13
+  K = 6479/2000: lengths 1..12 agree, |U_12| = 20
+  K = 10/3: lengths 1..12 agree, |U_12| = 20
+  K = 37/10: lengths 1..12 agree, |U_12| = 54
+Certified cutoff exponents:
+  K = 10/3: t < 2^4096 certified from (P) (R = 10, A = 1/4, J = 1, D = 58, H = 199/2000)
+K = 10/3 (assumes (P) from rStation 181 Appendix C): descent from t < 2^4096
+                 T          ceiling        b            |U_b|           next T   bracket d+e
+           <2^4097          <2^8189     8191           <2^800           <2^800   <2^4097
+            <2^800          <2^1601     1602           <2^165           <2^165   <2^800
+            <2^165           <2^326      328     839666106368     839666106696   <2^165
+      839666106696            <2^76       78            14016            14094   975675645481
+             14094          6587715       25              100              125   14187
+               125             1417       13               23               36   149
+                36              175       10               14               24   46
+                24               38        8               10               18   27
+                18               38        8               10               18   19
+    step at T = 18 returns 18: no further decrease
+K = 10/3 (assumes (P) from rStation 181 Appendix C): block lengths [8191, 1602, 328, 78, 25, 13, 10, 8]
+K = 10/3 (assumes (P) from rStation 181 Appendix C): final t bound 18, certified seed bound 38
+K = 10/3 (assumes (P) from rStation 181 Appendix C): seeds 2..38: 32 descents, 5 prior exits, 0 failures, at most 6 steps.
+All corridor certificates passed.

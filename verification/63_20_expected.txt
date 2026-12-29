@@ -1,0 +1,5 @@
+Large-length comparison certified for s >= 40. Hence t < 2^40.
+t <= 1099511627776 implies m < 2^76.
+t <= 10190 implies m < 2^22.
+t <= 424 implies m < 2^15.
+Seeds 2..32767: 28076 descents, 4690 prior exits, 0 failures, 0 unresolved, maximum 18 steps.

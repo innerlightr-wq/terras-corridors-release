@@ -1,0 +1,60 @@
+# Self-contained verification for the verification archive.
+# Needs Python 3.9 or later and GNU Make.  Nothing else: every program uses
+# only the Python standard library, and no network or repository access is
+# required.  Run `make check-all` in this directory.
+PYTHON ?= python3
+SHELL := /bin/bash
+.SHELLFLAGS := -eo pipefail -c
+.PHONY: check-all check corridors corridors-conditional corridors-optimized \
+        check-guards check-ladder check-63-20 corridors-ten-thirds check-appendix-c
+
+check-all: check check-63-20 corridors corridors-ten-thirds corridors-conditional corridors-optimized
+	@echo "PASS  Every check in the verification archive has been run."
+
+check: check-ladder check-guards
+	$(PYTHON) -I check.py
+	$(PYTHON) -I verify_word_count.py
+	$(PYTHON) -I certify_threshold.py
+	@($(PYTHON) -I verify_word_count.py && $(PYTHON) -I certify_threshold.py) \
+	  | diff -u word_count_expected.txt -
+	@echo "PASS  Word-count transcript matches word_count_expected.txt."
+
+check-ladder:
+	$(PYTHON) -I check_ladder.py | diff -u ladder_expected.txt -
+	@echo "PASS  Exponent thresholds and word counts below and at 9/2."
+
+check-63-20:
+	$(PYTHON) -I check_63_20.py | diff -u 63_20_expected.txt -
+	@echo "PASS  Separate finite check for K = 63/20."
+
+check-guards:
+	$(PYTHON) -I test_guards.py
+	$(PYTHON) -I -O test_guards.py
+	@echo "PASS  Guards hold, and hold under python3 -O."
+
+corridors:
+	$(PYTHON) -I check_corridors.py | diff -u corridors_expected.txt -
+	@echo "PASS  Exception-free corridor certificate reproduced."
+
+check-appendix-c:
+	$(PYTHON) -I check_appendix_c.py
+	@echo "PASS  Numerical checks for the proof of (P) completed."
+
+corridors-ten-thirds: check-appendix-c
+	@echo "This target assumes hypothesis (P)."
+	$(PYTHON) -I check_corridors.py --ten-thirds | diff -u corridors_10_3_expected.txt -
+	@echo "PASS  Conditional corridor certificate at K = 10/3 reproduced (assumes (P))."
+
+corridors-conditional:
+	@echo "This target assumes hypothesis (E); it is NOT part of the unconditional proof."
+	$(PYTHON) -I check_corridors.py --conditional \
+	  | diff -u corridors_conditional_expected.txt -
+	@echo "PASS  Conditional corridor certificate reproduced (assumes (E))."
+
+corridors-optimized:
+	$(PYTHON) -I -O check_corridors.py | diff -u corridors_expected.txt -
+	$(PYTHON) -I -O check_corridors.py --conditional \
+	  | diff -u corridors_conditional_expected.txt -
+	$(PYTHON) -I -O check_corridors.py --ten-thirds \
+	  | diff -u corridors_10_3_expected.txt -
+	@echo "PASS  All three corridor certificates reproduced under python3 -O."
